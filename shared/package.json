@@ -1,0 +1,4 @@
+{
+  "//": "Shared TypeScript sources; ES modules so the simulator can run them with Node directly.",
+  "type": "module"
+}

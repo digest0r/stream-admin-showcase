@@ -1,0 +1,22 @@
+{
+  "name": "stream-admin-showcase",
+  "private": true,
+  "packageManager": "pnpm@11.17.0",
+  "scripts": {
+    "check": "biome check . && node scripts/standards.mjs",
+    "fix": "node scripts/standards.mjs --write; biome check --write .",
+    "build": "pnpm --filter @stream-admin/web build && pnpm --filter @stream-admin/worker build",
+    "dev:seed": "pnpm --filter @stream-admin/worker dev:seed",
+    "demo:live": "pnpm --filter @stream-admin/worker dev:seed --live",
+    "dev": "pnpm --filter @stream-admin/web build && pnpm --parallel dev",
+    "screenshots": "node scripts/screenshots.mjs",
+    "typecheck": "pnpm --recursive typecheck",
+    "test": "pnpm --recursive test",
+    "user:bootstrap": "node scripts/bootstrap-admin.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "playwright-core": "^1.66.1",
+    "sharp": "0.35.5"
+  }
+}

@@ -1,0 +1,35 @@
+name = "stream-admin"
+main = "src/index.ts"
+compatibility_date = "2026-11-15"
+workers_dev = false
+preview_urls = false
+keep_vars = true
+# Example domains and database ID: replace them before a deployment.
+routes = [
+  { pattern = "admin.example.com", custom_domain = true },
+  { pattern = "intake.example.com", custom_domain = true },
+]
+
+[assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "stream-admin"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Production secrets/variables are set in the Cloudflare dashboard or with
+# `wrangler secret put`, never committed:
+# MASTER_KEY: base64-encoded 32-byte AES-256-GCM key
+# ACCESS_AUDIENCE, ACCESS_TEAM_DOMAIN: Cloudflare Access JWT verification
+# INTAKE_SECRET: HMAC secret shared with the public form (openssl rand -hex 32)
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+INTAKE_HOSTNAME = "intake.example.com"

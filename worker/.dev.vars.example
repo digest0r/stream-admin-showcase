@@ -1,0 +1,9 @@
+# MASTER_KEY encrypts the stored secrets. The README shows the command that adds one here.
+# Local development only. Never set this in Cloudflare.
+DEV_DISABLE_ACCESS=true
+# The local simulator instead of the real Hetzner Cloud. Never set this in Cloudflare.
+HETZNER_API_URL=http://localhost:9000/hetzner/v1
+# Shared with the public form. Generate with: openssl rand -hex 32
+INTAKE_SECRET=
+# Local intake testing: serve /v1/stream-keys on this host name, e.g. curl -H "Host: ..." or a hosts entry.
+# INTAKE_HOSTNAME=localhost

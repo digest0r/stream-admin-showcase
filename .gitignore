@@ -1,0 +1,17 @@
+node_modules
+.pnpm-store
+dist
+.wrangler
+.dev.vars
+*.log
+coverage
+.idea/
+.DS_Store
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+infra/imports.tf

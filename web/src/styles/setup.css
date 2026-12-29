@@ -1,0 +1,178 @@
+/* Setup: one card per integration, always open. The left edge and the index dot show whether it is ready. */
+.setup-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 24px;
+}
+.setup-index button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.setup-index .dot {
+  background: var(--go);
+}
+.setup-index .pending .dot {
+  background: var(--standby);
+}
+.integration {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--go);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  scroll-margin-top: 72px;
+}
+.integration.pending {
+  border-left-color: var(--standby);
+}
+.integration-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 16px;
+  padding: 14px 20px 12px;
+  background: var(--sunk);
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0 5px 0 0;
+}
+.integration-title {
+  font: 600 1.15rem var(--display);
+}
+.integration-state {
+  font-size: 0.8rem;
+  color: var(--go);
+  font-weight: 600;
+}
+.integration.pending .integration-state {
+  color: var(--standby);
+}
+.integration-purpose {
+  grid-column: 1 / -1;
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+.integration-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+}
+.secret {
+  align-self: stretch;
+  max-width: 560px;
+}
+.secret fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.secret-head {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.secret-state {
+  font: 400 0.8rem var(--mono);
+  color: var(--go);
+}
+.secret-state.missing {
+  color: var(--standby);
+}
+.secret-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 14px;
+}
+.rundown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+}
+.plan-clock {
+  max-width: 10rem;
+  font-family: var(--mono);
+}
+.rundown-steps {
+  display: grid;
+  margin: 12px 0;
+  border-block-start: 1px solid var(--rule);
+}
+.rundown-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, max-content) minmax(10rem, 0.6fr);
+  gap: 8px 16px;
+  align-items: center;
+  padding: 8px 0;
+  border-block-end: 1px solid var(--rule);
+}
+.rundown-step > :first-child {
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .rundown-step {
+    grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr);
+  }
+  .rundown-step > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+.server-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-self: stretch;
+}
+.server-choice legend {
+  margin-bottom: 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 500 0.84rem var(--mono);
+  background: transparent;
+}
+.chip small {
+  font-family: var(--body);
+}
+.chip.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.chip.on small {
+  color: inherit;
+  opacity: 0.7;
+}
+.chip-order {
+  font-weight: 700;
+}
+.users-table select {
+  width: auto;
+}
+.account-form {
+  align-self: stretch;
+}
+.user-create {
+  align-items: end;
+}
+.types tr.is-main td {
+  background: var(--sunk);
+  font-weight: 600;
+}
+.types tr.is-fallback td:first-child {
+  font-weight: 600;
+}
+.types tr.unavailable td {
+  color: var(--mute);
+}

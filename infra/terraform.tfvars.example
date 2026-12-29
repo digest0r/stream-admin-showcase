@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (not committed).
+account_id     = "ACCOUNT_ID"
+zone_id        = "ZONE_ID"
+allowed_emails = ["you@example.com"]
+allowed_idps   = ["LOGIN_METHOD_ID"]
+
+# admin_hostname  = "admin.example.com"
+# intake_hostname = "intake.example.com"
+# node_hostname   = "media.example.com"

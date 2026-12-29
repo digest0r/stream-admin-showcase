@@ -1,0 +1,105 @@
+/* --- Bar ---------------------------------------------------------------------------------------------------------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 24px;
+  height: 52px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  font: 700 0.8rem var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.bar nav {
+  display: flex;
+  gap: 22px;
+  flex: 1;
+  height: 100%;
+}
+.bar nav a {
+  display: flex;
+  align-items: center;
+  font: 600 0.78rem var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  color: var(--mute);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.bar nav a:hover {
+  color: var(--ink);
+}
+.bar nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.tally {
+  font: 700 0.72rem var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 5px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.tally.on {
+  color: #fff;
+  background: var(--tally);
+  border-color: var(--tally);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tally) 25%, transparent);
+}
+.account {
+  color: var(--mute);
+  white-space: nowrap;
+}
+.language {
+  width: auto;
+  padding: 4px 6px;
+  font-size: 0.82rem;
+  color: var(--mute);
+  background: transparent;
+}
+.login-card .language {
+  align-self: center;
+}
+.auth-loading {
+  padding: 32px;
+}
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.login-card {
+  width: min(100%, 380px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.login-card h1 {
+  font: 650 1.8rem var(--display);
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px 96px;
+}
+.loading {
+  color: var(--mute);
+}

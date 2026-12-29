@@ -1,0 +1,27 @@
+name: Set up Node and dependencies
+description: >-
+  Node from .nvmrc, pnpm through Corepack, and the installed node_modules restored from cache. A cache hit skips
+  `pnpm install` (most runs); a miss installs on top of the closest older cache.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+    # Corepack (bundled with Node) reads `packageManager`: faster than a separate pnpm action.
+    - run: corepack enable
+      shell: bash
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        # Corepack's copy of pnpm too, so it is not downloaded every run.
+        path: |
+          node_modules
+          */node_modules
+          ~/.cache/node/corepack
+        key: deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
+        restore-keys: deps-${{ runner.os }}-${{ runner.arch }}-
+    - if: steps.cache.outputs.cache-hit != 'true'
+      run: pnpm install --frozen-lockfile
+      shell: bash

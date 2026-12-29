@@ -1,0 +1,18 @@
+/* --- Pages (Keys, History, Setup, Videos) ---------------------------------------------------------------------- */
+
+.page {
+  max-width: 860px;
+}
+/* A working tool (the schedule grid) uses the width a spreadsheet would. */
+.page-wide {
+  max-width: 1320px;
+}
+.page-title {
+  font: 600 2rem / 1.1 var(--display);
+  margin-bottom: 20px;
+}
+.page-lead {
+  color: var(--mute);
+  margin: -8px 0 24px;
+  max-width: 64ch;
+}

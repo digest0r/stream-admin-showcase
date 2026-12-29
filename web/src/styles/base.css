@@ -1,0 +1,80 @@
+/*
+ * A broadcast desk: console-grey surfaces, timecode in mono, and one red tally light that is lit only on air.
+ * Every colour comes from the tokens below; red means "on air" or "destructive" and nothing else.
+ */
+:root {
+  --paper: #e4e7ea;
+  --panel: #f4f5f6;
+  --sunk: #d9dde1;
+  --ink: #14171b;
+  --mute: #5b636c;
+  --rule: #c5cbd1;
+  --rule-strong: #9aa3ac;
+  --tally: #d0281c;
+  --standby: #b4740a;
+  --go: #2d7a4e;
+  --focus: #1e56b8;
+  --today: #fff2b3;
+
+  --display: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --body: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 15px / 1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111315;
+    --panel: #191c1f;
+    --sunk: #0c0d0f;
+    --ink: #e6e8ea;
+    --mute: #8d959e;
+    --rule: #2c3136;
+    --rule-strong: #4a525a;
+    --tally: #f0453a;
+    --standby: #e0a33a;
+    --go: #4cb57a;
+    --focus: #7aa7ff;
+    --today: #3d3412;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+/* Keep room for the scrollbar on short pages too, so switching screens does not shift the layout. */
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+small {
+  color: var(--mute);
+  font-size: 0.82em;
+}
+.mono,
+time,
+code {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}

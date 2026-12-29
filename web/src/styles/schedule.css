@@ -1,0 +1,272 @@
+/* --- Schedule & video library ------------------------------------------------------------------------------------ */
+
+.schedule-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0 8px;
+}
+.schedule-toolbar h2 {
+  font: 650 1.15rem var(--display);
+}
+.schedule-toolbar .actions {
+  display: flex;
+  gap: 8px;
+}
+.schedule-count-note {
+  max-width: 90ch;
+}
+.planning-scroll {
+  margin-top: 12px;
+  border: 1px solid var(--rule);
+}
+.planning-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  background: var(--panel);
+  text-align: left;
+}
+.planning-table :is(th, td) {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.planning-table thead {
+  background: var(--sunk);
+  font: 650 0.75rem var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.planning-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+/* The schedule reads like a spreadsheet: every row one line, gridlines on every cell, the video cell edited in place.
+   Long text is cut with an ellipsis and shown whole on hover. */
+.schedule-table {
+  min-width: 960px;
+  table-layout: fixed;
+}
+.schedule-table :is(th, td) {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.schedule-table thead th[scope="col"] {
+  height: 30px;
+  border-top: 0;
+}
+.schedule-table tr > :first-child {
+  border-inline-start: 0;
+}
+.schedule-table tr > :last-child {
+  border-inline-end: 0;
+}
+.schedule-table th[scope="row"] {
+  font-weight: 650;
+}
+.schedule-table th[scope="row"] small {
+  color: var(--mute);
+  font-weight: 500;
+}
+/* Today stands out in yellow. */
+.schedule-table tbody tr[aria-current="date"] > * {
+  background: var(--today);
+}
+.schedule-table tr.schedule-blocked th {
+  box-shadow: inset 4px 0 var(--standby);
+}
+.schedule-table col.schedule-col-date {
+  width: 112px;
+}
+.schedule-table col.schedule-col-duration {
+  width: 90px;
+}
+.schedule-table col.schedule-col-state {
+  width: 15%;
+}
+.schedule-table col.schedule-col-files {
+  width: 172px;
+}
+.schedule-table col.schedule-col-count {
+  width: 100px;
+}
+.schedule-table col.schedule-col-note {
+  width: 10%;
+}
+.schedule-table td.schedule-video {
+  padding: 0;
+}
+.schedule-picker {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+.schedule-picker:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.schedule-picker input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-overflow: ellipsis;
+}
+.schedule-picker input:focus {
+  outline: 0;
+}
+/* Empty cells stay empty, as in a sheet; the hint appears in the cell being edited. */
+.schedule-picker input:not(:focus)::placeholder {
+  color: transparent;
+}
+.schedule-picker input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--tally);
+}
+.schedule-clear {
+  flex: none;
+  padding: 0 10px;
+  border: 0;
+  opacity: 0;
+}
+.schedule-picker:focus-within .schedule-clear,
+.schedule-table tr:hover .schedule-clear {
+  opacity: 1;
+}
+@media (hover: none) {
+  .schedule-clear {
+    opacity: 1;
+  }
+}
+.schedule-options {
+  z-index: 20;
+  overflow: hidden auto;
+  white-space: normal;
+  border: 1px solid var(--rule-strong);
+  background: var(--panel);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
+}
+.schedule-options [role="option"] {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.schedule-options [role="option"] span {
+  min-width: 0;
+}
+.schedule-options [role="option"] .mono {
+  flex: none;
+  color: var(--mute);
+}
+.schedule-options [role="option"]:hover,
+.schedule-options [role="option"][aria-selected="true"] {
+  background: color-mix(in srgb, var(--focus) 18%, var(--panel));
+}
+.schedule-options p {
+  padding: 6px 10px;
+  color: var(--mute);
+}
+.schedule-state {
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+.schedule-state-warning {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--standby) 16%, var(--panel));
+}
+.schedule-note {
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+.schedule-count {
+  text-align: right;
+}
+.video-table {
+  min-width: 960px;
+}
+.video-table :is(th, td) {
+  padding: 3px 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.video-table thead th[scope="col"] {
+  height: 36px;
+}
+.video-table tbody :is(th, td) {
+  line-height: 1.3;
+}
+.video-links {
+  display: flex;
+  gap: 12px;
+}
+.video-table th[scope="row"],
+.video-note {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.video-table th[scope="row"] {
+  width: 65%;
+  min-width: 12rem;
+  font-weight: 600;
+}
+.video-note {
+  width: 35%;
+  min-width: 7rem;
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+.video-note-field {
+  grid-column: 1 / -1;
+}
+.video-empty {
+  margin-top: 12px;
+  color: var(--mute);
+}
+.video-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.video-table .video-links {
+  font-size: 0.88rem;
+}
+.video-table tr > :last-child {
+  text-align: center;
+}
+.video-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 5px;
+  font: 600 0.84rem / 1.4 var(--body);
+  background: color-mix(in srgb, var(--tone) 17%, var(--panel));
+  color: color-mix(in srgb, var(--tone) 55%, var(--ink));
+}
+.video-badge-ready {
+  --tone: var(--go);
+}
+.video-badge-incomplete {
+  --tone: var(--standby);
+}
+.video-badge-hidden {
+  --tone: var(--mute);
+}

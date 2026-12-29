@@ -1,0 +1,453 @@
+{
+  "now": "2026-11-19T12:00:00Z",
+  "cases": [
+    {
+      "name": "valid alpha key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": true,
+        "data": {
+          "date": "2026-11-20",
+          "network": "alpha",
+          "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+          "eventUrl": "",
+          "account": "Test Account"
+        }
+      }
+    },
+    {
+      "name": "alpha key with whitespace and zero-width chars is cleaned",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "  AL-1234567890123456-0-AbCdEf_gh-12​\n",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": true,
+        "data": {
+          "date": "2026-11-20",
+          "network": "alpha",
+          "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+          "eventUrl": "",
+          "account": "Test Account"
+        }
+      }
+    },
+    {
+      "name": "alpha full RTMP url keeps only the key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "rtmps://ingest.alpha.example:443/live/AL-1234567890123456-0-AbCd",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": true,
+        "data": {
+          "date": "2026-11-20",
+          "network": "alpha",
+          "key": "AL-1234567890123456-0-AbCd",
+          "eventUrl": "",
+          "account": "Test Account"
+        }
+      }
+    },
+    {
+      "name": "alpha key without prefix",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "1234567890123456-0-AbCd",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_alpha_format"
+        }
+      }
+    },
+    {
+      "name": "alpha network with a beta key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "a1b2-c3d4-e5f6",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_looks_like_beta"
+        }
+      }
+    },
+    {
+      "name": "valid beta key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "beta",
+        "key": "a1b2-c3d4-e5f6",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": true,
+        "data": {
+          "date": "2026-11-20",
+          "network": "beta",
+          "key": "a1b2-c3d4-e5f6",
+          "eventUrl": "",
+          "account": "Test Account"
+        }
+      }
+    },
+    {
+      "name": "beta bad key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "beta",
+        "key": "nope",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_beta_format"
+        }
+      }
+    },
+    {
+      "name": "beta network with an alpha key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "beta",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_looks_like_alpha"
+        }
+      }
+    },
+    {
+      "name": "custom full url is kept as is",
+      "input": {
+        "date": "2026-11-20",
+        "network": "custom",
+        "key": "rtmps://ingest.example.com:1936/app/room-1/a1b2",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": true,
+        "data": {
+          "date": "2026-11-20",
+          "network": "custom",
+          "key": "rtmps://ingest.example.com:1936/app/room-1/a1b2",
+          "eventUrl": "",
+          "account": "Test Account"
+        }
+      }
+    },
+    {
+      "name": "custom url without a key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "custom",
+        "key": "rtmp://ingest.example.com/app",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_custom_format"
+        }
+      }
+    },
+    {
+      "name": "custom network with an alpha key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "custom",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_looks_like_alpha"
+        }
+      }
+    },
+    {
+      "name": "custom network does not take a web address",
+      "input": {
+        "date": "2026-11-20",
+        "network": "custom",
+        "key": "https://example.com/live/key",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_custom_format"
+        }
+      }
+    },
+    {
+      "name": "empty key",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "   ",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_required"
+        }
+      }
+    },
+    {
+      "name": "key too long",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "AL-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "key": "key_too_long"
+        }
+      }
+    },
+    {
+      "name": "https event url is accepted",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "https://www.example.com/events/123",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": true,
+        "data": {
+          "date": "2026-11-20",
+          "network": "alpha",
+          "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+          "eventUrl": "https://www.example.com/events/123",
+          "account": "Test Account"
+        }
+      }
+    },
+    {
+      "name": "http event url",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "http://example.com/x",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "eventUrl": "url_not_https"
+        }
+      }
+    },
+    {
+      "name": "event url without a dot in the host",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "https://localhost/x",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "eventUrl": "url_invalid"
+        }
+      }
+    },
+    {
+      "name": "account that is a link",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "https://example.com/me"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "account": "account_is_link"
+        }
+      }
+    },
+    {
+      "name": "empty account",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "  "
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "account": "account_required"
+        }
+      }
+    },
+    {
+      "name": "account too long",
+      "input": {
+        "date": "2026-11-20",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "account": "account_too_long"
+        }
+      }
+    },
+    {
+      "name": "date in the past",
+      "input": {
+        "date": "2026-11-18",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "date": "date_in_past"
+        }
+      }
+    },
+    {
+      "name": "date too far ahead",
+      "input": {
+        "date": "2026-11-26",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "date": "date_too_far"
+        }
+      }
+    },
+    {
+      "name": "today is accepted",
+      "input": {
+        "date": "2026-11-19",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": true,
+        "data": {
+          "date": "2026-11-19",
+          "network": "alpha",
+          "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+          "eventUrl": "",
+          "account": "Test Account"
+        }
+      }
+    },
+    {
+      "name": "last accepted day",
+      "input": {
+        "date": "2026-11-25",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": true,
+        "data": {
+          "date": "2026-11-25",
+          "network": "alpha",
+          "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+          "eventUrl": "",
+          "account": "Test Account"
+        }
+      }
+    },
+    {
+      "name": "impossible date",
+      "input": {
+        "date": "2026-02-31",
+        "network": "alpha",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "date": "date_invalid"
+        }
+      }
+    },
+    {
+      "name": "unknown network",
+      "input": {
+        "date": "2026-11-20",
+        "network": "myspace",
+        "key": "AL-1234567890123456-0-AbCdEf_gh-12",
+        "eventUrl": "",
+        "account": "Test Account"
+      },
+      "expect": {
+        "ok": false,
+        "errors": {
+          "network": "network_required"
+        }
+      }
+    }
+  ]
+}

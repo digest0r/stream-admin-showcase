@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Checks and tests run in two jobs side by side. Nothing is deployed from here.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      # The checks are independent, so they run side by side (typecheck first inside the build chain: both run
+      # `tsc -b`). Output is printed per check afterwards; the step fails if any check failed.
+      - name: Check and build
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci"
+          pids=()
+          names=()
+          while IFS= read -r cmd; do
+            names+=("$cmd")
+            bash -c "$cmd" > "$RUNNER_TEMP/ci/${#names[@]}.log" 2>&1 &
+            pids+=($!)
+          done <<'CHECKS'
+          pnpm exec biome ci .
+          node scripts/standards.mjs
+          pnpm typecheck && pnpm build
+          CHECKS
+          status=0
+          for i in "${!pids[@]}"; do
+            if wait "${pids[$i]}"; then result=passed; else result=FAILED; status=1; fi
+            echo "::group::${names[$i]} ($result)"
+            cat "$RUNNER_TEMP/ci/$((i + 1)).log"
+            echo "::endgroup::"
+          done
+          exit $status
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm test

@@ -1,0 +1,260 @@
+/* History */
+.history-overview {
+  margin-bottom: 24px;
+  padding: 18px 20px 14px;
+  background: var(--sunk);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.history-overview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+.history-overview-heading h2 {
+  font: 600 1.15rem / 1.4 var(--display);
+}
+.history-overview-heading label {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.history-overview-heading select {
+  width: auto;
+  max-width: 100%;
+}
+.history-overview .label {
+  margin-bottom: 0;
+}
+.history-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1px;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+}
+.history-total {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--panel);
+}
+.history-total h3 {
+  font: 600 1rem / 1.4 var(--display);
+}
+.history-total-amount {
+  margin: 2px 0;
+  font-size: clamp(1.35rem, 3.5vw, 2rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.history-cost-note {
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: 0.82rem;
+}
+/* Each day is its own card; the gap between cards separates them, not a rule. */
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.history > li {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  transition: border-color 0.15s;
+}
+.history > li:hover,
+.history > li.open {
+  border-color: var(--rule-strong);
+}
+.history > li.open {
+  box-shadow: 0 2px 10px rgb(0 0 0 / 8%);
+}
+.history-row {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 13rem 7rem minmax(0, 1fr) 6rem;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+.history-row:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.history-date,
+.history-video,
+.history-cost {
+  display: flex;
+  flex-direction: column;
+}
+.history-video {
+  overflow-wrap: anywhere;
+}
+.history-video:last-child {
+  grid-column: 3 / -1;
+}
+.history-row:hover .history-date {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.history-row.summary {
+  cursor: default;
+}
+.history-row.summary:hover .history-date {
+  text-decoration: none;
+}
+.history-date small,
+.history-video small {
+  font-family: var(--mono);
+}
+.history-keys {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  color: var(--mute);
+}
+.history-cost {
+  font-size: 0.86rem;
+  text-align: right;
+}
+
+/* An opened day: a strip of facts, then its parts as separate folding blocks. */
+.history-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 16px 16px;
+}
+.history-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--rule);
+}
+.history-facts .label {
+  margin-bottom: 2px;
+}
+.history-facts dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.fold {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.fold-head {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+.fold-head:hover:not(:disabled) {
+  background: var(--sunk);
+}
+.fold-head:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.fold-head:disabled {
+  cursor: default;
+  color: var(--mute);
+}
+.fold-chevron {
+  flex: none;
+  color: var(--mute);
+  transition: transform 0.15s;
+}
+.fold.open .fold-chevron {
+  transform: rotate(90deg);
+}
+.fold-head:disabled .fold-chevron {
+  opacity: 0.35;
+}
+.fold-title {
+  font: 600 0.92rem var(--display);
+}
+.fold-count {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--sunk);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.fold-detail {
+  margin-left: 6px;
+  font-weight: 400;
+  font-size: 0.84rem;
+  color: var(--mute);
+}
+.fold-aside {
+  margin-left: auto;
+  font-size: 0.86rem;
+}
+.fold.open .fold-head {
+  border-bottom: 1px solid var(--rule);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.fold-body {
+  padding: 8px 12px 12px;
+}
+.key-tally {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.key-tally-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+.key-tally .network-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+.key-tally .network-icon svg {
+  width: 12px;
+  height: 12px;
+}
+.pill {
+  font: 600 0.72rem var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mute);
+}
+.pill-done {
+  color: var(--go);
+}
+.pill-failed {
+  color: var(--tally);
+}
+.pill-running,
+.pill-planned {
+  color: var(--standby);
+}

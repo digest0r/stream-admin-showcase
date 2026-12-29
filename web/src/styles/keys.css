@@ -1,0 +1,114 @@
+/* Keys */
+.key-form {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 10rem) minmax(0, 1fr);
+  gap: 12px 16px;
+}
+.key-form-account {
+  grid-column: span 2;
+}
+.key-date-field {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.key-date-entry {
+  position: relative;
+  display: flex;
+}
+.key-date-native {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.key-date-entry:has(.key-date-button) > .mono {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.key-date-button {
+  display: grid;
+  place-items: center;
+  padding-inline: 8px;
+  border-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+@media (max-width: 640px) {
+  .key-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .key-form-wide {
+    grid-column: span 2;
+  }
+}
+.key-date-cell {
+  white-space: nowrap;
+}
+.key-reveal-warning {
+  margin: 0.75rem 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--standby);
+}
+.key-reveal code {
+  display: block;
+  padding: 0.75rem;
+  background: var(--sunk);
+  white-space: pre;
+  overflow-x: auto;
+}
+.keys-table .menu {
+  text-align: right;
+}
+.keys-table tr.disabled td {
+  color: var(--mute);
+}
+.keys-table code {
+  white-space: nowrap;
+}
+.badge {
+  font: 500 0.76rem var(--mono);
+  color: var(--mute);
+}
+.badge.active {
+  color: var(--go);
+}
+.badge.disabled {
+  color: var(--standby);
+}
+
+/* Where a key came from: a quiet mark, its words in the tooltip. */
+.source-mark {
+  display: inline-flex;
+  vertical-align: -1px;
+  color: var(--mute);
+  cursor: help;
+}
+
+/* A network as a small tile in its own colour. */
+.network-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: #fff;
+  background: var(--ink);
+}
+.network-alpha {
+  background: #3056d3;
+}
+.network-beta {
+  background: #0f766e;
+}
+
+/* A day's keys inside an opened History row. */
+.day-keys {
+  align-self: stretch;
+}
+.history-upcoming {
+  margin-bottom: 28px;
+}

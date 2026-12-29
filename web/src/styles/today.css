@@ -1,0 +1,514 @@
+/* --- Today -------------------------------------------------------------------------------------------------------- */
+
+/* A dashboard across the whole window: the slate on top, then the steps, today's destinations, and the
+   server with its log. */
+main:has(> .today) {
+  max-width: 1720px;
+}
+.today {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 2.6fr) minmax(300px, 1fr);
+  grid-template-areas: "slate slate slate" "steps main desk";
+  align-items: start;
+  gap: 8px;
+}
+.slate {
+  grid-area: slate;
+}
+.today-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.steps {
+  grid-area: steps;
+}
+.desk {
+  grid-area: desk;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.slate-date {
+  font: 500 0.78rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.slate-date span {
+  color: var(--mute);
+}
+.slate-title {
+  font: 600 clamp(2rem, 4.6vw, 3.4rem) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+  margin: 10px 0 8px;
+}
+.slate-note {
+  color: var(--mute);
+  max-width: 52ch;
+  overflow-wrap: anywhere;
+}
+.timecode {
+  font: 500 clamp(2.4rem, 6vw, 4.2rem) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  margin-top: 20px;
+  display: flex;
+  align-items: baseline;
+}
+.timecode-sign {
+  color: var(--mute);
+  margin-right: 0.05em;
+}
+.timecode-label {
+  font: 600 0.72rem var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--mute);
+  margin-left: 14px;
+}
+.slate.is-live .timecode,
+.slate.is-live .timecode-sign {
+  color: var(--tally);
+}
+.slate-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.slate-controls > * {
+  white-space: nowrap;
+}
+
+/* The day's steps in a portlet: a rail with a mark per step; the time sits above the step, so the narrow column fits.
+   The list reaches past the step padding, so the marks line up with the heading. */
+.steps ol {
+  align-self: stretch;
+  list-style: none;
+  margin: 0 -11px;
+  padding: 0;
+  position: relative;
+}
+.steps ol::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--rule-strong);
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  grid-template-areas: "mark time" "mark text";
+  column-gap: 12px;
+  align-items: start;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  position: relative;
+  font-size: 1rem;
+}
+.steps time {
+  grid-area: time;
+  font-size: 0.78rem;
+  color: var(--mute);
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+.steps li > span:last-child {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.steps small {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--mute);
+}
+.step-mark {
+  grid-area: mark;
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+}
+.steps li.is-later > span:last-child,
+.steps li.is-done > span:last-child {
+  color: var(--mute);
+}
+.steps li.is-done .step-mark {
+  background: var(--go);
+  border-color: var(--go);
+}
+.steps li.is-now,
+.steps li.is-waiting,
+.steps li.is-halted {
+  background: var(--paper);
+  border-color: var(--rule);
+}
+.steps li.is-now time,
+.steps li.is-waiting time {
+  color: var(--ink);
+}
+.steps li.is-now > span:last-child,
+.steps li.is-waiting > span:last-child,
+.steps li.is-halted > span:last-child {
+  font-weight: 600;
+}
+.steps li.is-now {
+  border-color: var(--tally);
+  box-shadow: inset 3px 0 var(--tally);
+}
+.steps li.is-now .step-mark {
+  border-color: var(--tally);
+  background: var(--tally);
+  animation: blink 1.4s steps(2, jump-none) infinite;
+}
+.steps li.is-waiting {
+  box-shadow: inset 3px 0 var(--standby);
+}
+.steps li.is-waiting .step-mark {
+  border-color: var(--standby);
+}
+.steps li.is-halted {
+  box-shadow: inset 3px 0 var(--tally);
+}
+.steps li.is-halted .step-mark {
+  border-color: var(--tally);
+  background: var(--tally);
+}
+.steps .step-state {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.is-now .step-state,
+.is-halted .step-state {
+  color: var(--tally);
+  background: color-mix(in srgb, var(--tally) 14%, var(--panel));
+}
+.is-waiting .step-state {
+  color: var(--standby);
+  background: color-mix(in srgb, var(--standby) 16%, var(--panel));
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.facts dt {
+  color: var(--mute);
+}
+.facts dd {
+  margin: 0;
+}
+
+/* Today's keys against the restream's outputs. */
+.destinations {
+  align-items: stretch;
+}
+/* The counts are taller than the title, so the title stays on the portlet's top edge like the other portlets'. */
+.destinations .panel-head {
+  align-items: flex-start;
+  column-gap: 22px;
+}
+.destination-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.destination-actions .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.destination-received {
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+.destination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.destination-account {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.destination {
+  color: var(--focus);
+  text-decoration: none;
+}
+a.destination:hover > span:last-of-type {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.destination > svg {
+  flex: none;
+  margin-left: -5px;
+}
+.drift {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  color: var(--mute);
+  background: var(--paper);
+  border-radius: 3px;
+}
+.drift.is-off {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--standby) 16%, var(--panel));
+}
+.destinations-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.destinations-table th {
+  white-space: nowrap;
+  text-align: left;
+  font: 600 0.7rem var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+  padding: 6px;
+}
+.destinations-table td {
+  padding: 0 6px;
+  height: 35px;
+  vertical-align: middle;
+  border-top: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.destinations-table td:first-child {
+  width: 100%;
+  min-width: 10rem;
+  max-width: 0;
+}
+.destinations-table .row-action {
+  text-align: right;
+  padding: 0;
+}
+.destinations-table tr.is-missing {
+  background: color-mix(in srgb, var(--standby) 10%, transparent);
+}
+.destinations-table tr.is-purged {
+  color: var(--mute);
+}
+.destinations-table tr.is-stray {
+  background: color-mix(in srgb, var(--tally) 8%, transparent);
+}
+.sync {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--mute);
+  background: var(--paper);
+}
+.sync-onServer {
+  color: var(--go);
+  background: color-mix(in srgb, var(--go) 14%, var(--panel));
+}
+.sync-missing {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--standby) 28%, var(--panel));
+}
+.sync-stray {
+  color: var(--tally);
+  background: color-mix(in srgb, var(--tally) 14%, var(--panel));
+}
+.output-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* On the dashboard the slate shares the screen, so the headline is smaller than on a page of its own. */
+.today .slate-title {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On the dashboard the slate is one band: the day and its headline, the countdown, then the controls. */
+.today .slate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 32px;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 16px 20px;
+}
+.today .slate > * {
+  grid-column: 1;
+}
+.today .slate-title {
+  margin: 4px 0 2px;
+}
+.today .slate .timecode,
+.today .slate .video-clock {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+}
+.today .slate .video-clock {
+  grid-row: 1 / span 3;
+  min-width: 15rem;
+}
+.timecode-total {
+  font-size: 0.5em;
+  color: var(--mute);
+  margin-left: 0.4em;
+}
+.video-left {
+  margin: 6px 0 0;
+  font-size: 1.05rem;
+}
+.video-left strong {
+  color: var(--tally);
+  font-weight: 600;
+}
+.today .slate .slate-controls {
+  grid-column: 3;
+  grid-row: 1 / span 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  justify-content: flex-end;
+}
+.manual-playback {
+  align-self: stretch;
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.manual-playback summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mute);
+}
+.manual-playback summary:hover {
+  color: var(--ink);
+}
+.playback-controls {
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 10px;
+}
+.playback-controls .stack {
+  margin-top: 0;
+}
+
+.progress {
+  height: 6px;
+  margin-top: 8px;
+  background: var(--sunk);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--tally);
+}
+
+/* Portlet titles on the dashboard are read at a glance, so they are larger than the labels elsewhere. */
+.today .label {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+/* Counts in a portlet's head: big numbers with a small caption. Live is green when all are, orange when not. */
+.counts {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+}
+.counts dt {
+  font: 600 0.68rem var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+.counts dd {
+  margin: 2px 0 0;
+  font: 600 1.35rem var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.counts dd.counts-note {
+  font: 400 0.78rem var(--body);
+  color: var(--mute);
+}
+.counts .is-ok dd {
+  color: var(--go);
+}
+.counts .is-warn dd {
+  color: var(--standby);
+}
+.counts .is-quiet dd {
+  color: var(--mute);
+}
+.counts.counts-server dd {
+  font-size: 1.15rem;
+}
+
+/* A square icon-only button with a visible border, for the slate actions. */
+.today .slate .icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--panel);
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  color: var(--ink);
+}
+.today .slate .icon-button:hover:not(:disabled) {
+  background: var(--paper);
+  border-color: var(--ink);
+}

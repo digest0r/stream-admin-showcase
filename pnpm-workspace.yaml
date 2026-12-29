@@ -1,0 +1,12 @@
+packages:
+  - worker
+  - web
+  - simulator
+allowBuilds:
+  # Vite and Wrangler need their platform binaries. `sharp` runs from
+  # its prebuilt packages, so its build script is not approved.
+  esbuild: true
+  sharp: false
+  workerd: true
+minimumReleaseAgeExclude:
+  - "@cloudflare/workers-types@5.20261115.1"
